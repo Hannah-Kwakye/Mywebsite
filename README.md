@@ -1,79 +1,133 @@
-<p align="center"><img src="https://res.cloudinary.com/dtfbvvkyp/image/upload/v1566331377/laravel-logolockup-cmyk-red.svg" width="400"></p>
+# Mywebsite — Multi-Store E-Commerce Platform
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+A multi-store online shopping web application built with the **Laravel 7** PHP
+framework. It provides a customer-facing storefront organised by product
+category (electricals, clothing, footwear, perfumes, gift shop, accessories)
+together with a separate, authenticated **admin panel** for managing the
+product catalog.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Multi-store / multi-category storefront** — dedicated landing pages for
+  each store type (electricals, clothing, footwear, perfumes, gift shop,
+  accessories), a shop grid, and product detail pages.
+- **Admin dashboard** — a full catalog management backend protected by a
+  dedicated `admin` auth guard, with CRUD for:
+  - Categories
+  - Brands
+  - Attributes and attribute values
+  - Products (including product images and product attributes)
+  - Site settings
+- **Dual authentication** — separate login flows and guards for regular
+  **users** (`web`) and **admins** (`admin`), configured in `config/auth.php`.
+- **Repository pattern** — data access is abstracted behind repositories and
+  contracts (`app/Repositories`, `app/Contracts`) for products, brands, and
+  categories.
+- **Toastr flash messages** via `yoeunes/toastr`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Layer            | Technology                                             |
+| ---------------- | ------------------------------------------------------ |
+| Framework        | Laravel 7 (PHP ^7.2.5)                                  |
+| ORM              | Eloquent                                               |
+| Authentication   | `laravel/ui` with `web` and `admin` guards             |
+| Frontend build   | Laravel Mix / webpack, Bootstrap 4, jQuery, Vue 2, Sass |
+| Notifications    | `yoeunes/toastr`                                        |
+| Testing          | PHPUnit                                                 |
+| Code style / CI  | StyleCI                                                 |
 
-## Learning Laravel
+## Project Structure
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+```
+app/
+  Contracts/        Repository interfaces (Product, Brand, Category)
+  Http/Controllers/ Public controllers + Admin/* controllers
+  Models/           Eloquent models (Product, Category, Brand, Attribute, ...)
+  Repositories/     Repository implementations
+database/
+  migrations/       Schema (users, roles, permissions, admins, categories,
+                    attributes, brands, products, product images/attributes)
+  seeds/            Seeders (Admins, Categories, Brands, Attributes, Settings)
+resources/views/
+  admin/            Admin panel views
+  auth/             Authentication views
+  site/             Storefront views (shops, product & shop layouts, grid)
+  partials/         Shared header, footer, sidebar, flash messages
+  layouts/          Base layouts
+routes/
+  web.php           Public storefront routes
+  admin.php         Admin panel routes (prefixed /admin, auth:admin)
+  api.php           API routes
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Key routes
 
-## Laravel Sponsors
+**Storefront (`routes/web.php`)**
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+- `/` — welcome page
+- `/home` — authenticated user dashboard
+- `/electrical`, `/clothing`, `/footwears`, `/perfumes`, `/giftshop`,
+  `/accessories` — per-store category pages
+- `/electshopgrid` — shop grid
+- `productdetails` — product detail resource
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[British Software Development](https://www.britishsoftware.co)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- [UserInsights](https://userinsights.com)
-- [Fragrantica](https://www.fragrantica.com)
-- [SOFTonSOFA](https://softonsofa.com/)
-- [User10](https://user10.com)
-- [Soumettre.fr](https://soumettre.fr/)
-- [CodeBrisk](https://codebrisk.com)
-- [1Forge](https://1forge.com)
-- [TECPRESSO](https://tecpresso.co.jp/)
-- [Runtime Converter](http://runtimeconverter.com/)
-- [WebL'Agence](https://weblagence.com/)
-- [Invoice Ninja](https://www.invoiceninja.com)
-- [iMi digital](https://www.imi-digital.de/)
-- [Earthlink](https://www.earthlink.ro/)
-- [Steadfast Collective](https://steadfastcollective.com/)
-- [We Are The Robots Inc.](https://watr.mx/)
-- [Understand.io](https://www.understand.io/)
-- [Abdel Elrafa](https://abdelelrafa.com)
-- [Hyper Host](https://hyper.host)
-- [Appoly](https://www.appoly.co.uk)
-- [OP.GG](https://op.gg)
-- [云软科技](http://www.yunruan.ltd/)
+**Admin (`routes/admin.php`, prefix `/admin`, guard `auth:admin`)**
 
-## Contributing
+- `/admin` — dashboard
+- `/settings` — site settings
+- `categories`, `brands`, `attributes`, `products` — catalog CRUD
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Getting Started
 
-## Code of Conduct
+### Prerequisites
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP 7.2.5+
+- Composer
+- Node.js & npm
+- MySQL (or another database supported by Laravel)
 
-## Security Vulnerabilities
+### Installation
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# 1. Install PHP dependencies
+composer install
+
+# 2. Install front-end dependencies
+npm install
+
+# 3. Create your environment file
+cp .env.example .env
+
+# 4. Generate the application key
+php artisan key:generate
+
+# 5. Configure your database credentials in .env
+#    (DB_DATABASE, DB_USERNAME, DB_PASSWORD)
+
+# 6. Run migrations and seed the database
+php artisan migrate --seed
+
+# 7. Build front-end assets
+npm run dev        # or: npm run watch / npm run prod
+
+# 8. Serve the application
+php artisan serve
+```
+
+The app will be available at `http://localhost:8000`. The admin panel is at
+`http://localhost:8000/admin`.
+
+## Testing
+
+```bash
+php artisan test
+# or
+vendor/bin/phpunit
+```
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is open-sourced software licensed under the
+[MIT license](https://opensource.org/licenses/MIT). It is built on the Laravel
+framework, which is also MIT licensed.
