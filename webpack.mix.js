@@ -25,10 +25,11 @@ const mix = require('laravel-mix');
  |
  */
 
-mix.copyDirectory('resources/backend', 'public/backend ');
+mix.copyDirectory('resources/backend', 'public/backend');
 mix.copyDirectory('resources/frontend', 'public/frontend');
 
 mix.js('resources/js/app.js', 'public/js')
+   .vue({ version: 2 })
    .sass('resources/sass/app.scss', 'public/css');
 
     
